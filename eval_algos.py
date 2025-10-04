@@ -80,7 +80,7 @@ def evaluate_cnn(X_train, X_val, y_train, y_val):
 
 
 if __name__ == "__main__":
-    X, y = load_data(100)
+    X, y = load_data(5000)
     X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
     algos = ['cnn', 'null', 'linear svr']
     maes = [
