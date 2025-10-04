@@ -62,11 +62,12 @@ def evaluate_cnn(X_train, X_val, y_train, y_val):
         batch_size=32,
         validation_data=(X_val, y_val)
     )
-    val_loss, val_mae = model.evaluate(X_val, y_val, verbose=2)
+    y_pred = model.predict(X_val)
+    val_mae = mean_absolute_error(y_val, y_pred)
     print(f"Validation MAE: {val_mae:.2f}")
 
 if __name__ == "__main__":
-    X, y = load_data(1000)
+    X, y = load_data(100)
     X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
     evaluate_cnn(X_train, X_val, y_train, y_val)
     evaluate_null(X_train, X_val, y_train, y_val)
