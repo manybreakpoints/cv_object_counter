@@ -4,6 +4,7 @@ import os
 from random import randint
 from tqdm import tqdm
 
+
 def is_overlapping(existing_circles, center, radius):
     for (existing_center, existing_radius) in existing_circles:
         distance = np.sqrt((center[0] - existing_center[0])**2 + (center[1] - existing_center[1])**2)
@@ -34,10 +35,11 @@ def generate_image_with_non_overlapping_circles(image_size=(128, 128)):
     image = image.astype(np.uint8)
     return image, len(existing_circles)
 
+
 if __name__ == "__main__":
     os.makedirs('images', exist_ok=True)
     print("Creating images...")
-    for i in tqdm(range(100_000)):
+    for i in tqdm(range(1000)):
         image, num_circles = generate_image_with_non_overlapping_circles()
         filename = f"images/image_{i+1}_circles_{num_circles}.png"
         cv2.imwrite(filename, image)
