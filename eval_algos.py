@@ -1,9 +1,7 @@
 import os
 import numpy as np
-import tensorflow as tf
 from tensorflow.keras import layers, models
 from sklearn.dummy import DummyRegressor
-from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 from sklearn.svm import SVR
@@ -56,7 +54,7 @@ def evaluate_cnn(X_train, X_val, y_train, y_val):
         layers.Dense(1)  # Output layer for regression
     ])
     model.compile(optimizer='adam', loss='mae', metrics=['mae'])
-    history = model.fit(
+    model.fit(
         X_train, y_train,
         epochs=20,
         batch_size=32,
