@@ -4,9 +4,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from tensorflow.keras import layers, models
 from sklearn.dummy import DummyRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
-from sklearn.svm import LinearSVR
+from sklearn.svm import SVR
 import cv2
 
 
@@ -26,7 +27,16 @@ def evaluate_null(X_train, X_val, y_train, y_val):
 
 def evaluate_svr(X_train, X_val, y_train, y_val):
     print("Evaluating svr...")
-    regr = LinearSVR()
+    X_train = X_train[:, ::5, ::5]
+    X_val = X_val[:, ::5, ::5]
+    regr = SVR()
+    return evalute_regr(regr, X_train, X_val, y_train, y_val)
+
+def evaluate_rf(X_train, X_val, y_train, y_val):
+    print("Evaluating rf...")
+    X_train = X_train[:, ::5, ::5]
+    X_val = X_val[:, ::5, ::5]
+    regr = RandomForestRegressor()
     return evalute_regr(regr, X_train, X_val, y_train, y_val)
 
 def load_data(n_obs, folder_path="images"):
@@ -82,16 +92,16 @@ def evaluate_cnn(X_train, X_val, y_train, y_val):
 if __name__ == "__main__":
     X, y = load_data(20_000)
     X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
-    algos = ['cnn', 'null', 'linear svr']
+    algos = ['cnn', 'null', 'rf (ds.)', 'svr (ds.)']
     maes = [
         evaluate_cnn(X_train, X_val, y_train, y_val),
         evaluate_null(X_train, X_val, y_train, y_val),
+        evaluate_rf(X_train, X_val, y_train, y_val),
         evaluate_svr(X_train, X_val, y_train, y_val),
     ]
-    colors = ['tab:red', 'tab:blue', 'tab:yellow']
     fig, ax = plt.subplots()
     ax.bar(algos, maes, label=algos)
     ax.set_ylabel('MAE')
-    ax.set_title(f'Model MAE on Circle Count, on {100} images')
+    ax.set_title(f'Model MAE on Circle Count, train/eval {len(X_train)}/{len(X_val)}')
     plt.savefig("plots/algos_mae")
     plt.close('all')
